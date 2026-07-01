@@ -1,0 +1,22 @@
+<mat-card class="product-card">
+  <mat-card-header>
+    <mat-card-title>{{product().name}}</mat-card-title>
+  </mat-card-header>
+  @if(product().originalPrice){
+    <span class="sale-badge">On Sale</span>
+    <p class="price-row">
+      <span class="current-price">{{product().price|currency:'EGP'}}</span>
+      <span class="original-price">{{product().originalPrice|currency:'EGP'}}</span>
+    </p>
+  }@else{
+    <p class="price-row">
+      <span class="current-price">{{product().price|currency:'EGP'}}</span>
+    </p>
+  }
+  <mat-card-content>
+    <p>{{product().description}}</p>
+  </mat-card-content>
+  <mat-card-actions>
+    <button matButton (click)="onAddToCart()">{{addButtonLabel()}}</button>
+  </mat-card-actions>
+</mat-card>

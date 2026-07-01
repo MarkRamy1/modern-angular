@@ -1,0 +1,21 @@
+<div class="products-container">
+  <mat-form-field class="search-field" appearance="outline">
+    <mat-label>Search products</mat-label>
+    <input matInput placeholder="e.g. Headphones" [(ngModel)]="searchTerm">
+  </mat-form-field>
+  <p class='search-preview'>
+    Search Term: {{searchTerm()}}
+  </p>
+  <div class="products-grid">
+    @for (product of filteredProducts(); track product.id) {
+      <app-products-card [product]="product"
+        (addToCart)="onAddToCart($event)"
+      />
+    } @empty {
+      <div class="empty-state">
+        <mat-icon>inventory_2</mat-icon>
+        <p>No products match.</p>
+      </div>
+    }
+  </div>
+</div>

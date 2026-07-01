@@ -1,10 +1,11 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject, model } from '@angular/core';
 import { ProductsCard } from '../products-card/products-card';
 import { Product } from '../product';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
+import { CartService } from '../../cart/cart-service';
 
 @Component({
   selector: 'app-products-grid',
@@ -13,7 +14,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './products-grid.scss',
 })
 export class ProductsGrid {
-  protected readonly searchTerm = signal('');
+  private readonly cartService = inject(CartService);
+  protected readonly searchTerm = model('');
   protected readonly products = signal<Product[]>([
     {
       id: 1,
@@ -72,6 +74,10 @@ export class ProductsGrid {
     );
   });
 
+  protected onAddToCart(product: Product): void {
+    this.cartService.addToCart(product);
+    console.log(`Product added to cart: ${product.name}`);
+  }
   protected cleanSearch() {
     this.searchTerm.set('');
   }
